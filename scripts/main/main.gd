@@ -3,7 +3,6 @@ extends Node2D
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player/player.tscn")
 const ENEMY_SCENE: PackedScene = preload("res://scenes/enemy/enemy.tscn")
 const XP_ORB_SCENE: PackedScene = preload("res://scenes/pickups/xp_orb.tscn")
-
 const ARENA_HALF_SIZE := Vector2(1100.0, 750.0)
 const ATTACK_INTERVAL := 0.72
 const ATTACK_RANGE := 290.0
@@ -34,15 +33,12 @@ func _process(delta: float) -> void:
 	elapsed_time += delta
 	spawn_timer += delta
 	attack_timer += delta
-
-	if spawn_timer >= max(1.65 - elapsed_time * 0.008, 0.72):
+	if spawn_timer >= maxf(1.65 - elapsed_time * 0.008, 0.72):
 		spawn_timer = 0.0
 		_spawn_enemy()
-
 	if attack_timer >= ATTACK_INTERVAL:
 		attack_timer = 0.0
 		_auto_attack()
-
 	_update_hud()
 
 
@@ -63,8 +59,8 @@ func _spawn_enemy() -> void:
 	var angle := randf() * TAU
 	var spawn_distance := randf_range(520.0, 680.0)
 	enemy.position = player.position + Vector2.RIGHT.rotated(angle) * spawn_distance
-	enemy.position.x = clampf(enemy.position.x, -ARENA_HALF_SIZE.x + 30.0, ARENA_HALF_SIZE.x - 30.0)
-	enemy.position.y = clampf(enemy.position.y, -ARENA_HALF_SIZE.y + 30.0, ARENA_HALF_SIZE.y - 30.0)
+	enemy.position.x = clampf(enemy.position.x, -1070.0, 1070.0)
+	enemy.position.y = clampf(enemy.position.y, -720.0, 720.0)
 	add_child(enemy)
 	enemies.append(enemy)
 	enemy.defeated.connect(_on_enemy_defeated)
@@ -117,19 +113,16 @@ func _create_hud() -> void:
 	var canvas := CanvasLayer.new()
 	canvas.name = "HUD"
 	add_child(canvas)
-
 	hud_label = Label.new()
 	hud_label.position = Vector2(24, 18)
 	hud_label.add_theme_font_size_override("font_size", 22)
 	hud_label.add_theme_color_override("font_color", Color(0.45, 0.85, 1.0))
 	canvas.add_child(hud_label)
-
 	xp_label = Label.new()
 	xp_label.position = Vector2(24, 54)
 	xp_label.add_theme_font_size_override("font_size", 15)
 	xp_label.add_theme_color_override("font_color", Color(0.85, 0.9, 0.96))
 	canvas.add_child(xp_label)
-
 	status_label = Label.new()
 	status_label.position = Vector2(24, 88)
 	status_label.text = "WASD / OK TUSLARI: HAREKET  |  SALDIRI: OTOMATIK"
