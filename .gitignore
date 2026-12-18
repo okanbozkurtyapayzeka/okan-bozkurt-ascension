@@ -1,0 +1,16 @@
+# Godot 4
+.godot/
+.import/
+.export/
+
+# Build output
+/build/
+/dist/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
